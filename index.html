@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MS Events & Management - Slot Booking</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to bottom right, #ffffff, #fffbea);
+      color: #222;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3rem;
+      color: #FFD700;
+      text-shadow: 0 0 15px #FFD700, 0 0 25px #fff3b0;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    h2 {
+      color: #444;
+      font-weight: 500;
+      letter-spacing: 1px;
+      margin-bottom: 25px;
+      font-size: 1.3rem;
+    }
+
+    form {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 35px;
+      border-radius: 20px;
+      width: 370px;
+      box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+      transition: 0.4s;
+    }
+
+    form:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 40px rgba(255, 215, 0, 0.6);
+    }
+
+    input, select {
+      width: 90%;
+      padding: 12px;
+      margin: 12px 0;
+      border: 2px solid #FFD700;
+      border-radius: 8px;
+      font-size: 15px;
+      text-align: center;
+      outline: none;
+      background-color: white;
+      color: #333;
+    }
+
+    select {
+      cursor: pointer;
+    }
+
+    select option {
+      color: #222;
+    }
+
+    input::placeholder {
+      color: #888;
+    }
+
+    input[type="submit"] {
+      background: linear-gradient(90deg, #FFD700, #FFBF00);
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      transition: 0.3s;
+      border-radius: 8px;
+    }
+
+    input[type="submit"]:hover {
+      background: linear-gradient(90deg, #FFEB70, #FFD700);
+      color: black;
+      transform: scale(1.05);
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: #888;
+      letter-spacing: 1px;
+    }
+
+    .glow-line {
+      width: 120px;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #FFD700, transparent);
+      margin: 10px auto 20px auto;
+      border-radius: 10px;
+      animation: glow 1.5s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 5px #FFD700; }
+      to { box-shadow: 0 0 20px #FFD700; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>MS Events & Management</h1>
+  <div class="glow-line"></div>
+  <h2>Book Your Event Slot</h2>
+
+  <form id="bookingForm" action="success.html" method="get">
+    <input type="text" name="name" placeholder="Enter Your Name" required><br>
+
+    <select name="category" required>
+      <option value="">Select Category</option>
+      <option value="Photography and Videography">Photography and Videography</option>
+      <option value="Event Decors">Event Decors</option>
+      <option value="Desserts and Cakes">Desserts and Cakes</option>
+      <option value="Mehandi">Mehandi</option>
+      <option value="Muttupattu">Muttupattu</option>
+    </select><br>
+
+    <input type="text" id="dateInput" name="event_date" placeholder="Select Date (dd-mm-yyyy)" required><br>
+    <input type="time" name="event_time" required><br>
+    <input type="submit" value="Book My Slot">
+  </form>
+
+  <footer>© 2025 MS Events & Management | Every moment deserves Magic</footer>
+
+  <script>
+    // Custom Date Input (dd-mm-yyyy)
+    const dateInput = document.getElementById('dateInput');
+    dateInput.addEventListener('focus', () => {
+      dateInput.type = 'date';
+    });
+    dateInput.addEventListener('blur', () => {
+      if (!dateInput.value) dateInput.type = 'text';
+    });
+
+    // Format date before submission
+    const form = document.getElementById('bookingForm');
+    form.addEventListener('submit', (e) => {
+      const date = new Date(dateInput.value);
+      const formatted = ('0' + date.getDate()).slice(-2) + '-' + 
+                        ('0' + (date.getMonth() + 1)).slice(-2) + '-' + 
+                        date.getFullYear();
+      dateInput.value = formatted;
+    });
+  </script>
+
+</body>
+</html>
