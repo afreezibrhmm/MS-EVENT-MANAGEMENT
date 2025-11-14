@@ -113,7 +113,6 @@
 </div>
 
 <script>
-// CHANGE THIS URL
 const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyL9JODDjavTwzOj99Op8uFLued9S6a-wA9V7eIuRSp7M7Oy8NjqEtyG4RHSpogWT91/exec";
 
 function bookSlot() {
@@ -137,11 +136,6 @@ function bookSlot() {
   // Show success screen
   document.getElementById("bookingForm").style.display = "none";
   document.getElementById("successBox").style.display = "block";
-
-  // WhatsApp auto confirmation
-  let msg = `Hello ${data.name}, your booking for *${data.category}* on *${data.event_date}* at *${data.event_time}* has been confirmed! – MS Events & Management`;
-  let whatsappURL = "https://wa.me/" + data.phone + "?text=" + encodeURIComponent(msg);
-  window.open(whatsappURL, "_blank");
 }
 </script>
 
